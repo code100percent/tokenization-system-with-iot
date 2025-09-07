@@ -1,0 +1,195 @@
+.generate-token-form-container {
+  background: #fff;
+  max-width: 900px;
+  width: 92vw;
+  margin: 48px auto 0 auto;
+  padding: 32px 32px 28px 32px;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+  box-sizing: border-box;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 32px 0 0 32px;
+  color: #2563eb;
+  font-weight: 500;
+  text-decoration: none;
+  font-size: 1.08rem;
+  transition: color 0.2s;
+}
+
+.back-btn:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+.generate-token-form-container h2 {
+  text-align: center;
+  color: #2563eb;
+  margin-bottom: 32px;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.generate-token-form-container h2 .fa-key {
+  margin-right: 10px;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.form-group {
+  flex: 1 1 220px;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.form-group label {
+  margin-bottom: 7px;
+  color: #222;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.form-group input[type="text"],
+.form-group input[type="datetime-local"] {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font-size: 1rem;
+  background: #f9fafb;
+  transition: border 0.2s;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  border-color: #2563eb;
+  outline: none;
+  background: #fff;
+}
+
+.number-input {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: #f9fafb;
+  width: 120px;
+  max-width: 100%;
+  padding: 0 4px;
+  gap: 0;
+  margin-top: 0;
+  box-sizing: border-box;
+}
+
+.number-input button {
+  background: #e5e7eb;
+  border: none;
+  width: 32px;
+  height: 32px;
+  font-size: 1.1rem;
+  color: #2563eb;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.number-input button:active,
+.number-input button:hover {
+  background: #dbeafe;
+}
+
+.number-input input[type="number"] {
+  border: none;
+  background: transparent;
+  width: 44px;
+  text-align: center;
+  font-size: 1rem;
+  padding: 0;
+  outline: none;
+  appearance: textfield;
+  margin: 0 2px;
+}
+
+.generate-btn {
+  width: 100%;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 12px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 8px;
+}
+
+.generate-btn:hover {
+  background: #1d4ed8;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .generate-token-form-container {
+    max-width: 98vw;
+    padding: 18px 3vw 18px 3vw;
+  }
+  .back-btn {
+    margin-left: 3vw;
+  }
+}
+
+@media (max-width: 700px) {
+  .form-row {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .generate-token-form-container {
+    padding: 18px 4vw 18px 4vw;
+  }
+  .back-btn {
+    margin-left: 4vw;
+    margin-top: 18px;
+  }
+  .number-input {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .generate-token-form-container {
+    padding: 10px 2vw 10px 2vw;
+    border-radius: 8px;
+  }
+  .back-btn {
+    margin-left: 2vw;
+    font-size: 1rem;
+  }
+  .generate-token-form-container h2 {
+    font-size: 1.1rem;
+  }
+  .form-group label {
+    font-size: 0.98rem;
+  }
+  .generate-btn {
+    font-size: 1rem;
+    padding: 10px 0;
+  }
+}

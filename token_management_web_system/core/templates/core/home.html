@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_head %}
+  <link rel="stylesheet" type="text/css" href="{% static 'core/css/home.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .service-status {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-top: 4px;
+      margin-left: 0;
+      padding: 3px 10px;
+      border-radius: 8px;
+      gap: 6px;
+    }
+    .active-status {
+      background: #e6fbe6;
+      color: #22c55e;
+      border: 1px solid #22c55e;
+    }
+    .inactive-status {
+      background: #fde6e6;
+      color: #ef4444;
+      border: 1px solid #ef4444;
+    }
+    .service-status .fa-circle-check {
+      color: #22c55e;
+    }
+    .service-status .fa-circle-xmark {
+      color: #ef4444;
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <div class="token-services-section">
+    <div class="token-services-header">
+      <h3>Ongoing Token Services</h3>
+      <button class="hide-btn" onclick="toggleTokenList()">Hide</button>
+    </div>
+    <ul class="token-services-list" id="tokenServicesList">
+      {% for service in token_services %}
+      <li class="token-service-item" onclick="window.location.href=`{% url 'token_service_detail' service.id %}`">
+        <div class="service-info">
+          <span class="service-name">{{ service.service_name }}</span>
+          <span class="service-endtime">
+            <i class="fa-regular fa-clock"></i>
+            {{ service.end_time|date:"Y-m-d H:i" }}
+          </span>
+          <span class="service-status {% if service.Active_status %}active-status{% else %}inactive-status{% endif %}">
+            {% if service.Active_status %}
+              <i class="fa-solid fa-circle-check"></i> Active
+            {% else %}
+              <i class="fa-solid fa-circle-xmark"></i> Inactive
+            {% endif %}
+          </span>
+        </div>
+        <a href="{{ service.qr_code.url }}" download class="qr-download-link" onclick="event.stopPropagation();">
+          <i class="fa-solid fa-qrcode"></i> QR
+        </a>
+      </li>
+      {% empty %}
+      <li class="no-services">No ongoing token services.</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="available-services-section">
+    <h3 class="available-services-title"><i class="fa-solid fa-layer-group"></i> Available Services</h3>
+    <div class="card generate-token-card">
+      <div class="card-icon">
+        <i class="fa-solid fa-key"></i>
+      </div>
+      <div class="card-content">
+        <h2>Generate New Token Service</h2>
+        <p>Quickly generate secure tokens for your applications.</p>
+        <a href="{% url 'generate_tokens' %}" class="generate-btn">Generate New Token</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleTokenList() {
+      const list = document.getElementById('tokenServicesList');
+      const btn = document.querySelector('.hide-btn');
+      if (list.style.display === 'none') {
+        list.style.display = '';
+        btn.textContent = 'Hide';
+      } else {
+        list.style.display = 'none';
+        btn.textContent = 'Show';
+      }
+    }
+  </script>
+{% endblock %}

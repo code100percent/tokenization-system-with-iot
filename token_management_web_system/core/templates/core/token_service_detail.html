@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_head %}
+  <link rel="stylesheet" type="text/css" href="{% static 'core/css/service_detail.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+  <div class="service-detail-container">
+    <a href="{% url 'home' %}" class="back-btn">
+      <i class="fa fa-arrow-left"></i> Back
+    </a>
+    <h2>
+      <i class="fa-solid fa-key"></i>
+      {{ token_service.service_name }}
+    </h2>
+    <div class="service-detail-info">
+      <div>
+        <strong>Service Name:</strong> {{ token_service.service_name }}
+      </div>
+      <div>
+        <strong>Number of Tokens:</strong> {{ token_service.num_tokens }}
+      </div>
+      <div>
+        <strong>End Time:</strong> {{ token_service.end_time|date:"Y-m-d H:i" }}
+      </div>
+    </div>
+    <div class="service-detail-qr">
+      <img src="{{ token_service.qr_code.url }}" alt="QR Code" class="qr-img">
+      <a href="{{ token_service.qr_code.url }}" download class="qr-download-btn">
+        <i class="fa-solid fa-download"></i> Download QR Code
+      </a>
+    </div>
+  </div>
+{% endblock %}

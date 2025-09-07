@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_head %}
+  <link rel="stylesheet" type="text/css" href="{% static 'core/css/generate_tokens.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+  <a href="{% url 'home' %}" class="back-btn">
+    <i class="fa fa-arrow-left"></i> Back
+  </a>
+  <div class="generate-token-form-container">
+    <h2><i class="fa-solid fa-key"></i> Generate Token Service</h2>
+    <form method="post" autocomplete="off" action="{% url 'generate_tokens' %}">
+      {% csrf_token %}
+      <div class="form-row">
+        <div class="form-group">
+          <label for="service_name">Service Name</label>
+          <input type="text" id="service_name" name="service_name" required>
+        </div>
+        <div class="form-group">
+          <label for="num_tokens">Number of Tokens</label>
+          <div class="number-input">
+            <button type="button" class="decrement" onclick="stepToken(-1)">-</button>
+            <input type="number" id="num_tokens" name="num_tokens" min="1" value="1" required pattern="\d*">
+            <button type="button" class="increment" onclick="stepToken(1)">+</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="end_time">End Time</label>
+          <input type="datetime-local" id="end_time" name="end_time" required>
+        </div>
+      </div>
+      <button type="submit" class="generate-btn">Generate Tokens</button>
+    </form>
+  </div>
+  <script>
+    function stepToken(step) {
+      const input = document.getElementById('num_tokens');
+      let value = parseInt(input.value) || 1;
+      value += step;
+      if (value < 1) value = 1;
+      input.value = value;
+    }
+  </script>
+{% endblock %}

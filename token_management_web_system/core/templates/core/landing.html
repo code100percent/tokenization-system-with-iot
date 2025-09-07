@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Token Management System - Welcome</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f8fb;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 420px;
+            margin: 60px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 32px 28px 24px 28px;
+        }
+        h1 {
+            text-align: center;
+            color: #2a4d69;
+            margin-bottom: 8px;
+        }
+        p {
+            text-align: center;
+            color: #4f6d7a;
+            margin-bottom: 28px;
+        }
+        .tabs {
+            display: flex;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            cursor: pointer;
+            color: #4f6d7a;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s, border-bottom 0.2s;
+        }
+        .tab.active {
+            color: #2a4d69;
+            border-bottom: 2px solid #2a4d69;
+        }
+        form {
+            display: none;
+        }
+        form.active {
+            display: block;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #2a4d69;
+            font-size: 15px;
+        }
+        input {
+            width: 100%;
+            padding: 10px 8px;
+            margin-bottom: 18px;
+            border: 1px solid #bfc9d1;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2a4d69;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 8px;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #1e3550;
+        }
+        .small {
+            text-align: center;
+            font-size: 13px;
+            color: #7a8fa6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Token & Queue Management System</h1>
+        <p>Manage your organisation's services efficiently with tokens and live Queues</p>
+        
+        {% if credential_error %}
+            <div class="error">{{ credential_error }}</div>
+        {% endif %}
+
+        <div class="tabs">
+            <div class="tab active" id="register-tab" onclick="showForm('register')">Register Organisation</div>
+            <div class="tab" id="login-tab" onclick="showForm('login')">Login</div>
+        </div>
+        
+        
+        <!-- Registration Form -->
+        <form id="register-form" class="active" method="post" action="{% url 'register_organisation' %}">
+            {% csrf_token %}
+            <label for="org_name">Organisation Name</label>
+            <input type="text" id="org_name" name="org_name" required>
+
+            <label for="admin_username">Admin Username</label>
+            <input type="text" id="admin_username" name="admin_username" required>
+
+            <label for="admin_email">Admin Email</label>
+            <input type="email" id="admin_email" name="admin_email" required>
+
+            <label for="admin_password">Password</label>
+            <input type="password" id="admin_password" name="admin_password" required>
+
+            <button type="submit">Register Organisation</button>
+        </form>
+        <!-- Login Form -->
+        <form id="login-form" method="post" action="{% url 'login_organisation' %}">
+            {% csrf_token %}
+            <label for="login_username">Admin Username</label>
+            <input type="text" id="login_username" name="login_username" required>
+
+            <label for="login_password">Password</label>
+            <input type="password" id="login_password" name="login_password" required>
+
+            <button type="submit">Login</button>
+        </form>
+        <div class="small">
+            &copy;  Token Management System made by sehaj
+        </div>
+    </div>
+    <script>
+        function showForm(form) {
+            document.getElementById('register-form').classList.remove('active');
+            document.getElementById('login-form').classList.remove('active');
+            document.getElementById('register-tab').classList.remove('active');
+            document.getElementById('login-tab').classList.remove('active');
+            if (form === 'register') {
+                document.getElementById('register-form').classList.add('active');
+                document.getElementById('register-tab').classList.add('active');
+            } else {
+                document.getElementById('login-form').classList.add('active');
+                document.getElementById('login-tab').classList.add('active');
+            }
+        }
+    </script>
