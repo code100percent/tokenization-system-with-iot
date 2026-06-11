@@ -1,4 +1,4 @@
 from django.contrib import admin
-from .models import TokenService_info
+from .models import TokenServiceInfo
 
-admin.site.register(TokenService_info)
+admin.site.register(TokenServiceInfo)

@@ -1,4 +1,5 @@
 from django.shortcuts import render ,redirect
+from django.http import JsonResponse
 from .models import Organisation , TokenService
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
@@ -56,12 +57,16 @@ def client_token_service_detail(request, TokenService_pk):
     }
     return render(request, 'core/client_token_service_detail.html', context)
 
+def get_token(request):
+    if request.method == 'POST':
+        pass
+        
 ## user generation and authentication views 
 def register_organisation(request):
     if request.method == 'POST':
-        org_name = request.POST.get('org_name')
-        admin_username = request.POST.get('admin_username')
-        admin_email = request.POST.get('admin_email')
+        org_name = request.POST.get('org_name').strip()
+        admin_username = request.POST.get('admin_username').strip()
+        admin_email = request.POST.get('admin_email').strip()
         admin_password = request.POST.get('admin_password')
         if User.objects.filter(username=admin_username).exists() or User.objects.filter(email=admin_email).exists():
             request.session['error'] = 'Registration Failed : Username or Email already exists.'
@@ -83,9 +88,9 @@ def login_organisation(request):
         password = request.POST.get('login_password').strip()
         print(username, password)
         user = User.objects.filter(username=username)
-        print(list(user))
+
         user = authenticate(request,username=username, password=password)
-        print(user,type(user))
+
         if user is not None:
             login(request, user)
             request.session['organisation_name'] = Organisation.objects.get(admin=user).org_name
@@ -96,5 +101,7 @@ def login_organisation(request):
     return redirect('landing')
 
 def logout_organisation(request):
+    if request.user.is_authenticated:
+        return redirect('landing')
     logout(request)
     return redirect('landing')

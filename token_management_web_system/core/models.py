@@ -4,7 +4,7 @@ from django.urls import reverse
 from io import BytesIO
 from django.core.files import File
 import qrcode
-
+from django.conf import settings
 # Create your models here.
 
 class Organisation(models.Model):
@@ -21,25 +21,33 @@ class TokenService(models.Model):
     num_tokens = models.PositiveIntegerField()
     end_time = models.DateTimeField()
     Active_status = models.BooleanField(default=True)
-    status_info = models.CharField(max_length=50, default='Active')
     qr_code = models.ImageField(upload_to='qr_codes/', blank=True)
+    form_link = models.URLField(blank=True, null=True)
 
-    def get_absolute_url(self):
-        return reverse("client_token_service_detail", args=[str(self.id)])
 
     def save(self, *args, **kwargs):
-
+        creating = self._state.adding  # check if new object
         super().save(*args, **kwargs)
 
-        qr = qrcode.make(f"http://127.0.0.1:8000{self.get_absolute_url()}")
+        form_link = f"{settings.SITE_DOMAIN}/get_token/{self.id}/"
+        self.form_link = form_link
 
+        qr = qrcode.make(form_link)
         buffer = BytesIO()
         qr.save(buffer, format="PNG")
         file_name = f"service-{self.id}-qr.png"
         self.qr_code.save(file_name, File(buffer), save=False)
 
-        super().save(update_fields=['qr_code'])
+        if creating:  # only update once after initial creation
+            super().save(update_fields=['form_link', 'qr_code'])
 
+class Token(models.Model):
+    service = models.ForeignKey(TokenService, on_delete=models.CASCADE)
+    token_number = models.PositiveIntegerField()
+    person_name = models.CharField(max_length=100)
+    person_number = models.CharField(max_length=15)
+    issued_at = models.DateTimeField(auto_now_add=True)
+    is_used = models.BooleanField(default=False)
 
     def __str__(self):
-        return self.service_name
+        return f"Token {self.token_number} for {self.service.service_name}"
